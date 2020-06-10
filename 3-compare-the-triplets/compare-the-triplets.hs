@@ -50,8 +50,23 @@ printList = unwords . (map show)
 -- @ printList [0,1,2]
 -- * "0 1 2"
 
-solution = printList . (map countTrue) . (listApply [compareLists (>), compareLists (<)]) . (replicate 2 . splitIntoTriplets . readIntoList)
+-- Old solution
+--solution :: String -> String
+--solution = printList . (map countTrue) . (listApply [compareLists (>), compareLists (<)]) . (replicate 2 . splitIntoTriplets . readIntoList)
 
---main = do print $ solution "17 28 30 99 16 8"
+-- # Compose list of functions with another single function returning a list of composed functions
+composeFuncs :: [b -> c] -> (a -> b) -> [a -> c]
+composeFuncs [] _ = []
+composeFuncs gs f = ((head gs) . f) : (composeFuncs (tail gs) f)
 
+-- # Apply list of functions to a single input
+applyFuncs :: [a -> b] -> a -> [b]
+applyFuncs [] _ = []
+applyFuncs fs x = ((head fs) $ x) : (applyFuncs (tail fs) x)
+
+solution :: String -> String
+solution = printList . (map countTrue) . applyFuncs (composeFuncs [compareLists (>), compareLists (<)] (splitIntoTriplets . readIntoList))
+
+main :: IO()
 main = interact $ solution
+--main = do print $ solution "5 6 7 3 6 10"

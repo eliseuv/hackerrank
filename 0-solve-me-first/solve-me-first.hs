@@ -28,7 +28,7 @@
 
 -- # Read into list
 readIntoList :: Read a => String -> [a]
-readIntoList str = ((map read) . words) str
+readIntoList = (map read) . words
 -- @ readIntoList "0 1 2" :: [Int]
 -- * [0,1,2]
 
@@ -48,7 +48,7 @@ readIntoList str = ((map read) . words) str
 
 -- # Sum numbers given as String
 printSum :: String -> String
-printSum str = (show . sum . readIntoList) str
+printSum = show . sum . readIntoList
 -- @ printSum "0 1 2"
 -- * "3"
 

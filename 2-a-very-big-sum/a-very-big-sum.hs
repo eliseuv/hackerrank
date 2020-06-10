@@ -7,13 +7,13 @@
 
 -- # Read into list rejecting the first element
 readIntoList' :: Read a => String -> [a]
-readIntoList' str = ((map read) . tail . words) str
+readIntoList' = (map read) . tail . words
 -- @ readIntoList' "0 1 2" :: [Int]
 -- * [1,2]
 
 -- # Sum numbers given as String (rejecting the first element)
 printSum' :: String -> String
-printSum' str = (show . sum . readIntoList') str
+printSum' = show . sum . readIntoList'
 -- @ printSum "0 1 2"
 -- * "3"
 

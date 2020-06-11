@@ -58,11 +58,15 @@ printList = unwords . (map show)
 composeFuncs :: [b -> c] -> (a -> b) -> [a -> c]
 composeFuncs [] _ = []
 composeFuncs gs f = ((head gs) . f) : (composeFuncs (tail gs) f)
+-- @ composeFuncs [g0,g1,g2] f
+-- * [g0.f,g1.f,g2.f]
 
 -- # Apply list of functions to a single input
 applyFuncs :: [a -> b] -> a -> [b]
 applyFuncs [] _ = []
 applyFuncs fs x = ((head fs) $ x) : (applyFuncs (tail fs) x)
+-- @ applyFuncs [f0,f1,f2] x
+-- * [f0 x, f1 x, f2 x]
 
 solution :: String -> String
 solution = printList . (map countTrue) . applyFuncs (composeFuncs [compareLists (>), compareLists (<)] (splitIntoTriplets . readIntoList))

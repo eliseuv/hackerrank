@@ -3,7 +3,7 @@
 
 -- # Read input
 readInput :: String -> [Bool]
-readInput = (map (\i -> i == 1)) . (filter (\i -> or [i == 0, i == 1])) . tail . (map read) . words
+readInput = (map (\i -> i == 1) :: [Int] -> [Bool]) . (filter (\i -> or [i == 0, i == 1])) . tail . (map read) . words
 -- @ readInput "6 0 0 0 0 1 0"
 -- * [False,False,False,False,True,False]
 

@@ -1,8 +1,5 @@
 -- # A very big sum
--- Given an array of integers, find the sum of its elements.
--- The result extrapolates 32 bit integers.
--- The solution of 1-simple-array-sum works for this one because Haskell has abitrary precision integer type Integer as well as the fixed precision integer type Int.
-
+-- https://www.hackerrank.com/challenges/a-very-big-sum
 -- Solution due to Tsoding (https://www.youtube.com/channel/UCEbYhDd6c6vngsF5PQpFVWg)
 
 -- # Read into list rejecting the first element

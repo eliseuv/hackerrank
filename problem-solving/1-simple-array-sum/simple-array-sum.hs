@@ -1,6 +1,5 @@
 -- # Simple array sum
--- Given an array of integers, find the sum of its elements.
-
+-- https://www.hackerrank.com/challenges/simple-array-sum
 -- Solution due to Tsoding (https://www.youtube.com/channel/UCEbYhDd6c6vngsF5PQpFVWg)
 
 -- # Read into list rejecting the first element

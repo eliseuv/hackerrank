@@ -1,17 +1,5 @@
 -- # Counting valleys
--- 
--- A valley is a sequence of consecutive steps below sea level, starting with a step down from sea level and ending with a step up to sea level.
-
--- For example, if Gary's path is [DDUUUUDD], he first enters a valley units deep.
--- Then he climbs out an up onto a mountain units high.
--- Finally, he returns to sea level and ends his hike. 
-
--- Sample Input
---8
---UDDDUDUU
-
--- Sample Output
---1
+-- https://www.hackerrank.com/challenges/counting-valleys
 
 -- # Read input into list
 readPath :: String -> String

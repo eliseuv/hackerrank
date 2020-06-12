@@ -1,6 +1,5 @@
 -- # Solve me first
--- Compute the sum of two integers.
-
+-- https://www.hackerrank.com/challenges/solve-me-first
 -- Solution due to Tsoding (https://www.youtube.com/channel/UCEbYhDd6c6vngsF5PQpFVWg)
 
 -- # Function application operator

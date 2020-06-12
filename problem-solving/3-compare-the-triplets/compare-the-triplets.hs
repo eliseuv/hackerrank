@@ -1,12 +1,5 @@
 -- # Compare triplets
--- Basically we need to read 2 triplets of integers from stdin and output a pair of integers with number of times each triplet had the larger value
-
--- Sample Input 1
--- 17 28 30
--- 99 16 8
-
--- Sample Output 1
--- 2 1
+-- https://www.hackerrank.com/challenges/compare-the-triplets
 
 -- # Read input into list
 readIntoList :: Read a => String -> [a]

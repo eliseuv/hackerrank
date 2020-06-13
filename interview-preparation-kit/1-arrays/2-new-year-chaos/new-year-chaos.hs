@@ -1,14 +1,16 @@
 -- # New Year Chaos
 -- https://www.hackerrank.com/challenges/new-year-chaos
 
+-- # Read Input string as a list of queues
 readInput :: String -> [[Int]]
-readInput str = recursiveRead input_lst []
+readInput str = loop input_lst []
     where
         input_lst = (map read) $ tail $ words $ str
-        recursiveRead :: [Int] -> [[Int]] -> [[Int]]
-        recursiveRead [] queue_lst = queue_lst
-        recursiveRead (x:xs) queue_lst = recursiveRead (drop x xs) ((take x xs):queue_lst)
+        loop :: [Int] -> [[Int]] -> [[Int]]
+        loop [] queue_lst = queue_lst
+        loop (x:xs) queue_lst = loop (drop x xs) ((take x xs):queue_lst)
 
+-- # Shearch for a given element in a list and maybe returns the index
 elemIndex :: Eq a => a -> [a] -> Maybe Int
 elemIndex = loop 0
     where
@@ -18,6 +20,7 @@ elemIndex = loop 0
                             then Just i
                             else loop (i+1) e xs
 
+-- # Delete element at a given index on a list
 deleteAt :: Int -> [a] -> [a]
 deleteAt i ls
   | i < 0 = ls
@@ -27,6 +30,7 @@ deleteAt i ls
     go n (x:xs) = x : go (n-1) xs
     go _ []     = []
 
+-- # Inserts an element at a given index on a list
 insertAt :: Int -> a -> [a] -> [a]
 insertAt i a ls
   | i < 0 = ls
@@ -36,39 +40,36 @@ insertAt i a ls
     go n (x:xs) = x : go (n-1) xs
     go _ []     = []
 
-moveElem :: Maybe Int -> Int -> [Int] -> [Int]
-moveElem Nothing _ lst = lst
-moveElem (Just i) j lst =  if (or [i >= n,j >= n,i == j])
-                    then lst
-                    else new_lst
-    where
-        n = length lst
-        new_lst =   if (i < j)
-                    then (deleteAt i) $ (insertAt j i) $ lst
-                    else (deleteAt j) $ (insertAt i j) $ lst
-
+-- # Calculates Minimum number of bribes for the queue. Returns Nothing if not possible
 minBribes :: [Int] -> Maybe Int
 minBribes initial_queue = loop 0 n initial_queue
     where
         n = length initial_queue
-        loop :: Maybe Int -> Int -> [Int] -> Maybe Int
-        loop Nothing _ _ = Nothing
-        loop (Just bribes) 0 _ = Just bribes
-        loop (Just bribes) p queue = if new_bribes > 2
-                                        then Nothing
-                                        else loop ((Just bribes)+new_bribes) (p-1) new_queue
+        loop :: Int -> Int -> [Int] -> Maybe Int
+        loop bribes 0 _ = Just bribes
+        loop bribes person queue =  case person_position of
+                                        Nothing         ->  Nothing
+                                        Just position   ->  if new_bribes > 2
+                                                            then Nothing
+                                                            else loop (bribes+new_bribes) (person-1) new_queue
+                                                                where
+                                                                    new_bribes = person-(position+1)
+                                                                    new_queue = (deleteAt position) $ (insertAt person person) $ queue
             where
-                new_bribes = p_pos + (Just (1 - p))
-                new_queue = moveElem p_pos (p-1) queue
-                    where
-                        p_pos = elemIndex p queue
+                person_position = elemIndex person queue
 
+-- # Prints result according to specifications
 printArray :: [Maybe Int] -> String
-printArray = unwords . (map show)
+printArray = concat . (map showMaybe) . reverse
+    where
+        showMaybe :: Maybe Int -> String
+        showMaybe m_i = case m_i of
+                            Just i  -> (show i)++"\n"
+                            Nothing -> "Too chaotic\n"
 
 solution :: String -> String
 solution = printArray . (map minBribes) . readInput
 
 main :: IO()
---main = interact $ solution
-main = do print $ solution "2 5 2 1 5 3 4 5 2 5 1 3 4"
+main = interact $ solution
+--main = do print $ solution "2 5 2 1 5 3 4 5 2 5 1 3 4"

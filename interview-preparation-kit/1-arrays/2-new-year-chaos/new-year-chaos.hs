@@ -47,5 +47,6 @@ solution = printSolution . (map minBribes) . readInput
 --solution = show . readInput
 
 main :: IO()
---main = interact $ solution
-main = do print $ solution "2 5 2 1 5 3 4 5 2 5 1 3 4"
+main = interact $ solution
+--main = do print $ solution "2 5 2 1 5 3 4 5 2 5 1 3 4"
+--2 8 5 1 2 3 7 8 6 4 8 1 2 5 3 7 8 6 4

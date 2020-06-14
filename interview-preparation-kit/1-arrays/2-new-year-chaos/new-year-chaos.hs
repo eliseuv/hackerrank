@@ -10,57 +10,32 @@ readInput str = loop input_lst []
         loop [] queue_lst = queue_lst
         loop (x:xs) queue_lst = loop (drop x xs) ((take x xs):queue_lst)
 
--- # Shearch for a given element in a list and maybe returns the index
-elemIndex :: Eq a => a -> [a] -> Maybe Int
-elemIndex = loop 0
-    where
-        loop :: Eq a => Int -> a -> [a] -> Maybe Int
-        loop _ _ [] = Nothing
-        loop i e (x:xs) =   if x == e
-                            then Just i
-                            else loop (i+1) e xs
-
--- # Delete element at a given index on a list
-deleteAt :: Int -> [a] -> [a]
-deleteAt i ls
-  | i < 0 = ls
-  | otherwise = go i ls
-  where
-    go 0 (_:xs) = xs
-    go n (x:xs) = x : go (n-1) xs
-    go _ []     = []
-
--- # Inserts an element at a given index on a list
-insertAt :: Int -> a -> [a] -> [a]
-insertAt i a ls
-  | i < 0 = ls
-  | otherwise = go i ls
-  where
-    go 0 xs     = a : xs
-    go n (x:xs) = x : go (n-1) xs
-    go _ []     = []
+-- # Slice list
+slice :: Int -> Int -> [a] -> [a]
+slice _ _ [] = []
+slice i j lst = if i <= j
+                then (take (j-i+1)) $ (drop i) $ lst
+                else []
 
 -- # Calculates Minimum number of bribes for the queue. Returns Nothing if not possible
 minBribes :: [Int] -> Maybe Int
-minBribes initial_queue = loop 0 n initial_queue
+minBribes queue = loop 0 (n-1)
     where
-        n = length initial_queue
-        loop :: Int -> Int -> [Int] -> Maybe Int
-        loop bribes 0 _ = Just bribes
-        loop bribes person queue =  case person_position of
-                                        Nothing         ->  Nothing
-                                        Just position   ->  if new_bribes > 2
-                                                            then Nothing
-                                                            else loop (bribes+new_bribes) (person-1) new_queue
-                                                                where
-                                                                    new_bribes = person-(position+1)
-                                                                    new_queue = (deleteAt position) $ (insertAt person person) $ queue
-            where
-                person_position = elemIndex person queue
+        n = length queue
+        loop :: Int -> Int -> Maybe Int
+        loop total_bribes (-1) = Just total_bribes
+        loop total_bribes position =    if bribes_bought > 2
+                                        then Nothing
+                                        else loop (total_bribes+bribes_given) (position-1)
+                                            where
+                                                person = queue!!position
+                                                original_position = person - 1
+                                                bribes_bought = original_position - position
+                                                bribes_given = length $ (filter (> person)) $ (slice (original_position-1) (position-1)) $ queue
 
 -- # Prints result according to specifications
-printArray :: [Maybe Int] -> String
-printArray = concat . (map showMaybe) . reverse
+printSolution :: [Maybe Int] -> String
+printSolution = concat . (map showMaybe) . reverse
     where
         showMaybe :: Maybe Int -> String
         showMaybe m_i = case m_i of
@@ -68,8 +43,9 @@ printArray = concat . (map showMaybe) . reverse
                             Nothing -> "Too chaotic\n"
 
 solution :: String -> String
-solution = printArray . (map minBribes) . readInput
+solution = printSolution . (map minBribes) . readInput
+--solution = show . readInput
 
 main :: IO()
-main = interact $ solution
---main = do print $ solution "2 5 2 1 5 3 4 5 2 5 1 3 4"
+--main = interact $ solution
+main = do print $ solution "2 5 2 1 5 3 4 5 2 5 1 3 4"

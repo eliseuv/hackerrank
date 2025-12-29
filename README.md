@@ -33,6 +33,23 @@ ghc -o solution path/to/solution.hs
 ./solution
 ```
 
+## Development Environment (Nix)
+
+This project includes a `flake.nix` file to provide a reproducible development environment with all necessary dependencies (GHC, Language Server, etc.).
+
+To enter the development shell:
+
+```bash
+nix develop
+```
+
+This shell includes:
+
+- GHC 9.6
+- Haskell Language Server (HLS)
+- Cabal
+- Formatting and dev tools (ormolu, ghcid, ghciwatch)
+
 ## Prerequisites
 
 - [GHC (Glasgow Haskell Compiler)](https://www.haskell.org/ghc/)
